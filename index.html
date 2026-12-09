@@ -94,7 +94,7 @@ figure.over img{outline:3px solid #ff9800;outline-offset:3px}
 </head>
 <body>
 <div id="app"></div>
-<div id="bar" hidden><b>Modo admin</b><span id="fsl">Selecione um texto</span><button data-a="fm" title="Diminuir fonte">A−</button><button data-a="fp" title="Aumentar fonte">A+</button><button data-a="fr" title="Tamanho original">Padrão</button><button data-a="panel">Painel</button><button data-a="exit">Sair</button></div>
+<div id="bar" hidden><b>Modo admin</b><span id="fsl">Selecione um texto</span><button data-a="fm" title="Diminuir fonte">A−</button><button data-a="fp" title="Aumentar fonte">A+</button><button data-a="fr" title="Tamanho original">Padrão</button><button data-a="html" title="Gera o arquivo que deve ser enviado ao GitHub">Baixar index.html pronto</button><button data-a="panel">Painel</button><button data-a="exit">Sair</button></div>
 <aside id="panel"></aside>
 <div id="lb" hidden></div>
 <div id="ed" hidden></div>
@@ -275,7 +275,7 @@ function act(a,i){
  if(a==='burger')$('#nav').classList.toggle('open');
  else if(a==='panel'){panel();$('#panel').classList.add('open')}
  else if(a==='close')$('#panel').classList.remove('open');
- else if(a==='exit')setAdmin(false);
+ else if(a==='exit'){if(Object.keys(diff()).length&&confirm('Suas alterações estão salvas só neste navegador e ainda não aparecem para os visitantes.\n\nClique em OK para baixar o index.html pronto. Depois envie esse arquivo ao GitHub.'))act('html');setAdmin(false)}
  else if(a==='add'){w.push({img:art('#d8c3a5','#8e6c4a','#fff'),title:'Novo trabalho',desc:'Tipo de serviço, metragem'});chg()}
  else if(a==='rm'){if(confirm('Remover este trabalho?'))mv(x=>x.splice(i,1))}
  else if(a==='up'&&i>0)mv(x=>{[x[i-1],x[i]]=[x[i],x[i-1]]})
