@@ -135,6 +135,8 @@ const DEF={
  waMsg:'Olá! Vi o seu portfólio e gostaria de pedir um orçamento de pintura.',
  waLabel:'Pedir orçamento',
  accent:'#2b3fd1',bg:'#efeee9',ink:'#16181a',
+ siteTitle:'',
+ favicon:'🖌️',
  fs:{}
 };
 
@@ -153,7 +155,9 @@ const wa=()=>'https://wa.me/'+String(cfg.wa).replace(/\D/g,'')+'?text='+encodeUR
 const save=()=>{clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(diff()))}catch(e){alert('Armazenamento do navegador cheio. Use imagens menores ou caminhos de arquivo (ex.: img/foto1.jpg).')}},300)};
 const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 
-function live(){const s=document.documentElement.style;s.setProperty('--accent',cfg.accent);s.setProperty('--bg',cfg.bg);s.setProperty('--ink',cfg.ink);document.title=cfg.brand;document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa())}
+const icoHref=v=>!v?'':/[./:]/.test(v)?v:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${esc(v)}</text></svg>`);
+function ico(){const h=icoHref(cfg.favicon);let l=$('#ico');if(!h){l&&l.remove();return}if(!l){l=document.createElement('link');l.id='ico';l.rel='icon';document.head.appendChild(l)}if(l.getAttribute('href')!==h)l.href=h}
+function live(){const s=document.documentElement.style;s.setProperty('--accent',cfg.accent);s.setProperty('--bg',cfg.bg);s.setProperty('--ink',cfg.ink);document.title=cfg.siteTitle||cfg.brand;ico();document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa())}
 function edit(){document.body.classList.toggle('adm',admin);document.querySelectorAll('[data-k]').forEach(e=>{if(!admin)return e.removeAttribute('contenteditable');try{e.contentEditable='plaintext-only'}catch(_){e.contentEditable='true'}})}
 
 function render(){
@@ -205,7 +209,8 @@ function draw(c,fw,fh){
  const x=c.getContext('2d'),[sw,sh]=dims(),s=Math.max(fw/sw,fh/sh)*E.zoom;
  const mx=Math.max(0,(sw*s-fw)/2/fw),my=Math.max(0,(sh*s-fh)/2/fh);
  E.px=clamp(E.px,-mx,mx);E.py=clamp(E.py,-my,my);
- x.fillStyle='#fff';x.fillRect(0,0,fw,fh);x.save();
+ if(E.ref==='favicon')x.clearRect(0,0,fw,fh);else{x.fillStyle='#fff';x.fillRect(0,0,fw,fh)}
+ x.save();
  if(E.f)x.filter=`brightness(${E.br}%) contrast(${E.ct}%)`;
  x.translate(fw/2+E.px*fw,fh/2+E.py*fh);x.scale(E.flip?-1:1,1);x.rotate(E.rot*Math.PI/2);x.scale(s,s);
  x.drawImage(E.img,-E.img.naturalWidth/2,-E.img.naturalHeight/2);x.restore();
@@ -219,10 +224,10 @@ function lay(){
 }
 function closeEd(){if(E&&E.u.startsWith('blob:'))URL.revokeObjectURL(E.u);E=null;$('#ed').hidden=true}
 function apply(){
- const [sw,sh]=dims(),r=ratio(),m=Math.min(1400,Math.max(sw,sh)),o=document.createElement('canvas');
+ const [sw,sh]=dims(),r=ratio(),m=Math.min(E.ref==='favicon'?192:1400,Math.max(sw,sh)),o=document.createElement('canvas');
  o.width=Math.round(r>=1?m:m*r);o.height=Math.round(r>=1?m/r:m);
  draw(o,o.width,o.height);
- let d;try{d=o.toDataURL('image/jpeg',.85)}catch(_){return alert('Esta imagem não pode ser exportada daqui, pois vem de outro endereço. Envie o arquivo pelo botão "Trocar imagem".')}
+ let d;try{d=o.toDataURL(E.ref==='favicon'?'image/png':'image/jpeg',.85)}catch(_){return alert('Esta imagem não pode ser exportada daqui, pois vem de outro endereço. Envie o arquivo pelo botão "Trocar imagem".')}
  const cb=E.cb;closeEd();cb(d);
 }
 function openEd(src,ref,cb){
@@ -230,8 +235,8 @@ function openEd(src,ref,cb){
  im.onerror=()=>alert('Não foi possível abrir esta imagem para edição. Se ela vem de outro site, ou se o formato não é aceito pelo navegador (como HEIC), envie um JPG ou PNG pelo botão "Trocar imagem".');
  im.onload=()=>{
   if(!im.naturalWidth)return alert('Não foi possível ler as dimensões desta imagem.');
-  const L=ref==='heroImg'?['4:5']:ref==='aboutImg'?['1:1']:['o','1:1','4:5','3:4','4:3','16:9'];
-  E={img:im,cb,u:src,rot:0,flip:false,zoom:1,px:0,py:0,br:100,ct:100,preset:L[0],f:'filter' in document.createElement('canvas').getContext('2d')};
+  const L=ref==='heroImg'?['4:5']:ref==='aboutImg'||ref==='favicon'?['1:1']:['o','1:1','4:5','3:4','4:3','16:9'];
+  E={img:im,cb,ref,u:src,rot:0,flip:false,zoom:1,px:0,py:0,br:100,ct:100,preset:L[0],f:'filter' in document.createElement('canvas').getContext('2d')};
   const ed=$('#ed');
   ed.innerHTML=`<div class="edbox"><canvas id="edc"></canvas><div class="edtools"><b>Editar imagem</b>
 <p class="hint">Arraste a imagem para movê-la. Use a roda do mouse ou o controle abaixo para dar zoom.</p>
@@ -258,6 +263,7 @@ function panel(){
  const I=(l,k)=>{const v=gp(k)||'';return `<label>${l}<input data-c="${k}" data-im="1" value="${v.startsWith('data:')?'':esc(v)}" placeholder="${v.startsWith('data:')?'(imagem enviada)':'img/arquivo.jpg'}"></label>`};
  $('#panel').innerHTML=`<h3>Painel admin <button data-a="close">Fechar</button></h3>
 <h4>Contato (WhatsApp)</h4>${F('Número com país e DDD (só dígitos)','wa')}${F('Mensagem inicial','waMsg')}${F('Texto do botão flutuante','waLabel')}
+<h4>Aba do navegador</h4><label>Título da aba<input data-c="siteTitle" value="${esc(cfg.siteTitle||cfg.brand)}"></label>${I('Ícone da aba (emoji ou caminho de imagem)','favicon')}<div class="row"><button data-a="fav">Enviar imagem do ícone</button><button data-a="favx">Remover ícone</button></div><p class="hint">Use um emoji ou envie uma imagem quadrada. O navegador pode demorar para mostrar o ícone novo.</p>
 <h4>Cores</h4><div class="cols">${F('Destaque','accent','color')}${F('Fundo','bg','color')}${F('Texto','ink','color')}</div>
 <h4>Imagens principais</h4>${I('Imagem de destaque (URL ou caminho)','heroImg')}${I('Foto do pintor (URL ou caminho)','aboutImg')}
 <h4>Trabalhos</h4>${cfg.works.map((w,i)=>`<div class="wi"><img src="${esc(w.img)}" alt=""><div style="display:block">${I(esc(w.title),`works.${i}.img`)}<div><button data-a="up" data-i="${i}">Subir</button><button data-a="dn" data-i="${i}">Descer</button><button data-a="rm" data-i="${i}">Remover</button></div></div></div>`).join('')}
@@ -274,10 +280,12 @@ function act(a,i){
  else if(a==='rm'){if(confirm('Remover este trabalho?'))mv(x=>x.splice(i,1))}
  else if(a==='up'&&i>0)mv(x=>{[x[i-1],x[i]]=[x[i],x[i-1]]})
  else if(a==='dn'&&i<w.length-1)mv(x=>{[x[i+1],x[i]]=[x[i],x[i+1]]})
+ else if(a==='fav')pick('favicon',d=>{cfg.favicon=d;chg()})
+ else if(a==='favx'){cfg.favicon='';chg()}
  else if(a==='fm')size(-.1)
  else if(a==='fp')size(.1)
  else if(a==='fr')size(0)
- else if(a==='html')dl('index.html',SRC.replace(/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+JSON.stringify(cfg).replace(/</g,'\\u003c')+y),'text/html');
+ else if(a==='html'){let h=SRC.replace(/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+JSON.stringify(cfg).replace(/</g,'\\u003c')+y).replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(cfg.siteTitle||cfg.brand)}</title>`).replace(/<link id="ico"[^>]*>\s*/,'');const ic=icoHref(cfg.favicon);if(ic)h=h.replace('</head>',()=>`<link id="ico" rel="icon" href="${esc(ic)}">\n</head>`);dl('index.html',h,'text/html')}
  else if(a==='json')dl('site.json',JSON.stringify(cfg,null,2),'application/json');
  else if(a==='imp'){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{try{cfg=merge(clone(DEF),JSON.parse(t));chg()}catch(_){alert('JSON inválido.')}});f.click()}
  else if(a==='reset'){if(confirm('Descartar as edições deste navegador e voltar à versão publicada?')){try{localStorage.removeItem(KEY)}catch(_){}cfg=merge(clone(DEF),embedded);render();panel()}}
