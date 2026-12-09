@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pintor de paredes | Portfólio</title>
+<meta name="description" content="Portfólio de pintura residencial e comercial. Peça um orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500&display=swap">
+<style>
+:root{--accent:#2b3fd1;--bg:#efeee9;--ink:#16181a;--mut:#5f625f;--line:rgba(22,24,26,.14);--serif:Fraunces,Georgia,serif;--sans:Karla,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px max(20px,4vw);padding-top:calc(14px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:600 1.35rem var(--serif)}
+nav{display:flex;gap:28px}
+nav a{color:inherit;text-decoration:none;font-size:1rem}
+nav a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;color:inherit;cursor:pointer}
+@media(max-width:720px){.burger{display:block}nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}nav.open{display:flex}nav a{padding:16px 24px;border-top:1px solid var(--line)}}
+section{padding:clamp(56px,9vw,110px) max(20px,5vw)}
+.wrap{max-width:1180px;margin:auto}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,6vw,90px);align-items:center;max-width:1280px;margin:auto;min-height:calc(100svh - 64px)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{order:-1}}
+h1{font:600 clamp(2.6rem,7vw,5.4rem)/1.02 var(--serif);letter-spacing:-.02em}
+.hero p{margin:22px 0 32px;max-width:30em;color:var(--mut);font-size:1.12rem;white-space:pre-line}
+.btn{display:inline-block;padding:14px 30px;background:var(--accent);color:#fff;text-decoration:none;border-radius:3px;font:500 1rem var(--sans);border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.art{position:relative;padding:clamp(10px,2vw,18px);background:#fff;box-shadow:0 22px 50px -18px rgba(22,24,26,.45)}
+.art img{width:100%;aspect-ratio:4/5;object-fit:cover}
+h2{font:600 clamp(2rem,5vw,3.2rem)/1.1 var(--serif);margin-bottom:12px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:34em;margin-bottom:44px;white-space:pre-line}
+.grid{columns:3 280px;column-gap:clamp(18px,3vw,36px)}
+figure{break-inside:avoid;margin:0 0 clamp(26px,4vw,44px);position:relative}
+figure img{width:100%;height:auto;cursor:zoom-in;background:#fff;padding:clamp(6px,1vw,10px);box-shadow:0 14px 30px -16px rgba(22,24,26,.5)}
+figcaption{padding:14px 2px 0;font-size:.95rem;line-height:1.4}
+figcaption b{display:block;font:italic 400 1.2rem var(--serif)}
+figcaption span{color:var(--mut);white-space:pre-line}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center;border-top:1px solid var(--line)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about .art img{aspect-ratio:1/1}
+.about p{white-space:pre-line;max-width:34em}
+#contato{background:var(--accent);color:#fff;text-align:left}
+#contato .sub{color:inherit;opacity:.85}
+#contato .btn{background:#fff;color:var(--accent)}
+footer{padding:26px;text-align:center;font-size:.9rem;color:var(--mut)}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;background:#25d366;color:#fff;text-decoration:none;padding:14px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:500}
+.fab svg{width:30px;height:30px;fill:#fff;flex:none}
+.fab{padding:13px 20px 13px 15px;max-width:calc(100vw - 32px)}
+.fab span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:10px}
+.fab:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:3px solid #000;outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;padding:20px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:82vh;object-fit:contain}
+[hidden]{display:none!important}
+/* admin */
+.swap,.del,.add{display:none}
+body.adm .swap,body.adm .del{display:block;position:absolute;z-index:5;top:10px;padding:6px 10px;border:0;border-radius:6px;background:#111;color:#fff;font:13px var(--sans);cursor:pointer}
+body.adm .swap{left:10px}body.adm .del{right:10px}
+body.adm .add{display:inline-block;margin-top:8px}
+body.adm [data-k]{outline:1px dashed #ff9800;outline-offset:3px;cursor:text}
+#bar{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-wrap:wrap;max-width:calc(100vw - 100px);gap:6px;align-items:center;background:#161616;color:#fff;padding:8px 10px;border-radius:10px;font:13px var(--sans)}
+#bar button,.panel button{border:0;border-radius:6px;padding:7px 11px;background:#ff9800;color:#111;font:500 13px var(--sans);cursor:pointer}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(390px,100%);background:#fff;color:#222;z-index:70;overflow:auto;padding:18px;box-shadow:-8px 0 30px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .25s;font:14px/1.4 var(--sans)}
+#panel.open{transform:none}
+#panel h3{display:flex;justify-content:space-between;align-items:center;font:600 18px var(--sans)}
+#panel h4{margin:20px 0 6px;font:600 14px var(--sans);border-bottom:1px solid #ddd;padding-bottom:4px}
+#panel label{display:block;font-size:12.5px;color:#555}
+#panel input{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin:3px 0 10px;font:inherit;color:#222}
+#panel input[type=color]{height:38px;padding:2px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wi{display:grid;grid-template-columns:54px 1fr;gap:8px;margin-bottom:8px}
+.wi img{width:54px;height:54px;object-fit:cover}
+.wi input{margin-bottom:4px}.wi div{display:flex;gap:4px}
+.hint{font-size:12.5px;color:#666;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+body.adm .swap.ed{left:132px}
+.mvs{display:none}
+body.adm .mvs{display:flex;position:absolute;z-index:5;top:46px;left:10px;gap:6px}
+.mvs>*{padding:6px 10px;border:0;border-radius:6px;background:#ff9800;color:#111;font:13px var(--sans);cursor:pointer}
+.mvs .grip{cursor:grab}
+figure.over img{outline:3px solid #ff9800;outline-offset:3px}
+#ed{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.edbox{background:#fff;color:#222;border-radius:10px;padding:16px;display:flex;gap:18px;max-width:920px;width:100%;flex-wrap:wrap;justify-content:center;font:14px/1.4 var(--sans)}
+#edc{background:#333;touch-action:none;cursor:grab;max-width:100%;border-radius:4px}
+#edc:active{cursor:grabbing}
+.edtools{flex:1;min-width:240px;display:flex;flex-direction:column;gap:10px}
+.edtools label{font-size:12.5px;color:#555}.edtools input[type=range]{width:100%;margin:4px 0 0}
+.edtools .hint{margin:0}
+#ed button{border:0;border-radius:6px;padding:8px 12px;background:#eee;color:#111;font:500 13px var(--sans);cursor:pointer}
+#ed button.on{outline:2px solid #ff9800}#ed button.pri{background:#ff9800}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="bar" hidden><b>Modo admin</b><span id="fsl">Selecione um texto</span><button data-a="fm" title="Diminuir fonte">A−</button><button data-a="fp" title="Aumentar fonte">A+</button><button data-a="fr" title="Tamanho original">Padrão</button><button data-a="panel">Painel</button><button data-a="exit">Sair</button></div>
+<aside id="panel"></aside>
+<div id="lb" hidden></div>
+<div id="ed" hidden></div>
+<script id="cfg" type="application/json">{}</script>
+<script>
+(()=>{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const art=(a,b,c,h=500)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${h}" viewBox="0 0 400 ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#g)"/><rect x="250" y="${h*.16}" width="100" height="${h*.3}" fill="#fff" opacity=".6"/><path d="M300 ${h*.16}V${h*.46}M250 ${h*.31}H350" stroke="${b}" stroke-width="4"/><rect y="${h*.8}" width="400" height="${h*.2}" fill="${c}"/><rect y="${h*.77}" width="400" height="${h*.03}" fill="#fff" opacity=".9"/></svg>`);
+
+/* ===== CONTEÚDO PADRÃO (edite aqui ou pelo modo admin) ===== */
+const DEF={
+ brand:'Nome do Pintor',
+ nav:['Início','Trabalhos','Sobre','Contato'],
+ heroTitle:'Paredes bem pintadas mudam o jeito de viver a casa',
+ heroText:'Pintura residencial e comercial, com massa corrida, textura e acabamento limpo, no prazo combinado.',
+ heroBtn:'Ver trabalhos',
+ heroImg:art('#3a4fd6','#1c2a8c','#c9a27a',500),
+ galTitle:'Trabalhos realizados',
+ galText:'Alguns ambientes que já pintei. Toque em uma foto para ampliar.',
+ works:[
+  {img:art('#e8d9c0','#c9b08a','#8a6a4a',500),title:'Sala de estar',desc:'Tinta acrílica fosca, 38 m²'},
+  {img:art('#9fb7c9','#5f87a6','#d8cbb5',380),title:'Quarto de casal',desc:'Massa corrida e tinta lavável'},
+  {img:art('#e7a7a0','#c2655c','#b9ad9a',440),title:'Fachada',desc:'Textura e pintura externa'},
+  {img:art('#f2efe8','#cfcac0','#a8a090',520),title:'Apartamento completo',desc:'Pintura geral, 3 quartos'},
+  {img:art('#a9c3a0','#5e8a63','#d8cbb5',400),title:'Cozinha',desc:'Tinta lavável, acabamento acetinado'},
+  {img:art('#3a4a6b','#1d2740','#b99e7e',480),title:'Escritório',desc:'Parede de destaque em azul-petróleo'}
+ ],
+ aboutTitle:'Sobre o pintor',
+ aboutText:'Conte aqui há quanto tempo trabalha, os serviços que faz e a região que atende.\n\nOrçamento sem compromisso, com visita ao local.',
+ aboutImg:art('#d6c6b0','#2b3fd1','#8a6a4a',500),
+ contactTitle:'Quer pintar sua casa ou comércio?',
+ contactText:'Chame no WhatsApp com fotos do ambiente e eu envio um orçamento sem compromisso.',
+ contactBtn:'Pedir orçamento',
+ footer:'© Nome do Pintor. Todos os direitos reservados.',
+ wa:'5521999999999',
+ waMsg:'Olá! Vi o seu portfólio e gostaria de pedir um orçamento de pintura.',
+ waLabel:'Pedir orçamento',
+ accent:'#2b3fd1',bg:'#efeee9',ink:'#16181a',
+ fs:{}
+};
+
+const KEY='site-cfg-v2:'+location.pathname;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const merge=(a,b)=>{for(const k in b){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object')merge(a[k],v);else a[k]=v}return a};
+let embedded={};try{embedded=JSON.parse($('#cfg').textContent||'{}')}catch(_){}
+let cfg=merge(clone(DEF),embedded);
+const base=clone(cfg);
+const diff=()=>{const o={};for(const k in cfg)if(JSON.stringify(cfg[k])!==JSON.stringify(base[k]))o[k]=cfg[k];return o};
+try{const s=localStorage.getItem(KEY);if(s)merge(cfg,JSON.parse(s))}catch(_){}
+const gp=k=>k.split('.').reduce((o,x)=>o?.[x],cfg);
+const sp=(k,v)=>{const a=k.split('.'),l=a.pop();a.reduce((o,x)=>o[x],cfg)[l]=v};
+const app=$('#app');let admin=false,st,cur=null;
+const wa=()=>'https://wa.me/'+String(cfg.wa).replace(/\D/g,'')+'?text='+encodeURIComponent(cfg.waMsg);
+const save=()=>{clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(diff()))}catch(e){alert('Armazenamento do navegador cheio. Use imagens menores ou caminhos de arquivo (ex.: img/foto1.jpg).')}},300)};
+const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+function live(){const s=document.documentElement.style;s.setProperty('--accent',cfg.accent);s.setProperty('--bg',cfg.bg);s.setProperty('--ink',cfg.ink);document.title=cfg.brand;document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa())}
+function edit(){document.body.classList.toggle('adm',admin);document.querySelectorAll('[data-k]').forEach(e=>{if(!admin)return e.removeAttribute('contenteditable');try{e.contentEditable='plaintext-only'}catch(_){e.contentEditable='true'}})}
+
+function render(){
+ live();
+ const T=k=>esc(gp(k)),ids=['inicio','obras','sobre','contato'];
+ app.innerHTML=`
+<header><div class="brand" data-k="brand">${T('brand')}</div><button class="burger" data-a="burger" aria-label="Abrir menu">☰</button>
+<nav id="nav">${cfg.nav.map((n,i)=>`<a href="#${ids[i]}" data-k="nav.${i}">${esc(n)}</a>`).join('')}</nav></header>
+<section id="inicio" class="hero"><div><h1 data-k="heroTitle">${T('heroTitle')}</h1><p data-k="heroText">${T('heroText')}</p><a class="btn" href="#obras" data-k="heroBtn">${T('heroBtn')}</a></div>
+<div class="art"><img src="${esc(cfg.heroImg)}" alt="Ambiente pintado"><button class="swap" data-img="heroImg">Trocar imagem</button><button class="swap ed" data-ed="heroImg">Editar</button></div></section>
+<section id="obras"><div class="wrap"><h2 data-k="galTitle">${T('galTitle')}</h2><p class="sub" data-k="galText">${T('galText')}</p>
+<div class="grid">${cfg.works.map((w,i)=>`<figure><img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy"><button class="swap" data-img="works.${i}.img">Trocar imagem</button><button class="swap ed" data-ed="works.${i}.img">Editar</button><button class="del" data-a="rm" data-i="${i}">Remover</button><div class="mvs">${i>0?`<button data-a="up" data-i="${i}">‹ Antes</button>`:''}${i<cfg.works.length-1?`<button data-a="dn" data-i="${i}">Depois ›</button>`:''}<span class="grip" draggable="true" data-i="${i}" title="Arraste para outra posição">Arrastar</span></div>
+<figcaption><b data-k="works.${i}.title">${esc(w.title)}</b><span data-k="works.${i}.desc">${esc(w.desc)}</span></figcaption></figure>`).join('')}</div>
+<button class="btn add" data-a="add">Adicionar trabalho</button></div></section>
+<section id="sobre" class="about"><div class="art"><img src="${esc(cfg.aboutImg)}" alt="Foto do pintor"><button class="swap" data-img="aboutImg">Trocar imagem</button><button class="swap ed" data-ed="aboutImg">Editar</button></div>
+<div><h2 data-k="aboutTitle">${T('aboutTitle')}</h2><p data-k="aboutText">${T('aboutText')}</p></div></section>
+<section id="contato"><div class="wrap"><h2 data-k="contactTitle">${T('contactTitle')}</h2><p class="sub" data-k="contactText">${T('contactText')}</p>
+<a class="btn" data-wa href="${wa()}" target="_blank" rel="noopener" data-k="contactBtn">${T('contactBtn')}</a></div></section>
+<footer data-k="footer">${T('footer')}</footer>
+<a class="fab" data-wa href="${wa()}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>${esc(cfg.waLabel)}</span></a>`;
+ edit();fit();cur=null;lab();
+}
+
+/* ===== ADMIN ===== */
+function setAdmin(v){admin=v;cur=null;lab();$('#bar').hidden=!v;if(!v)$('#panel').classList.remove('open');edit()}
+const chg=()=>{save();render();if($('#panel').classList.contains('open'))panel()};
+/* tamanho da fonte: guarda um multiplicador por texto (cfg.fs) e aplica sobre o tamanho original, que muda conforme a tela */
+function fit(){
+ const l=[...document.querySelectorAll('[data-k]')];
+ l.forEach(e=>e.style.fontSize='');
+ const b=l.map(e=>{const v=cfg.fs?.[e.dataset.k];return v&&v!==1?parseFloat(getComputedStyle(e).fontSize)*v:0});
+ l.forEach((e,i)=>{if(b[i])e.style.fontSize=b[i]+'px'});
+}
+function lab(){const e=$('#fsl');if(e)e.textContent=cur&&cur.isConnected?'Tamanho: '+Math.round((cfg.fs?.[cur.dataset.k]||1)*100)+'%':'Selecione um texto'}
+function size(d){
+ if(!cur||!cur.isConnected)return;
+ cfg.fs=cfg.fs||{};const k=cur.dataset.k;
+ cfg.fs[k]=d===0?1:Math.min(3,Math.max(.5,Math.round(((cfg.fs[k]||1)+d)*100)/100));
+ save();fit();lab();
+}
+const mv=fn=>{const w=cfg.works,n=w.length;cfg.fs=cfg.fs||{};const S=w.map((_,j)=>['title','desc'].map(x=>cfg.fs[`works.${j}.${x}`]));fn(w);fn(S);for(let j=0;j<n;j++)['title','desc'].forEach((x,m)=>cfg.fs[`works.${j}.${x}`]=S[j]?.[m]??1);chg()};
+/* editor de imagem: mover, zoom, cortar por proporção, girar, espelhar, brilho e contraste */
+let E=null,drag=null;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const PL={o:'Original','1:1':'Quadrado','4:5':'Retrato 4:5','3:4':'Retrato 3:4','4:3':'Paisagem 4:3','16:9':'Panorâmico'};
+const dims=()=>E.rot%2?[E.img.naturalHeight,E.img.naturalWidth]:[E.img.naturalWidth,E.img.naturalHeight];
+const ratio=()=>{const [w,h]=dims();return E.preset==='o'?w/h:E.preset.split(':').reduce((a,b)=>a/b)};
+function draw(c,fw,fh){
+ const x=c.getContext('2d'),[sw,sh]=dims(),s=Math.max(fw/sw,fh/sh)*E.zoom;
+ const mx=Math.max(0,(sw*s-fw)/2/fw),my=Math.max(0,(sh*s-fh)/2/fh);
+ E.px=clamp(E.px,-mx,mx);E.py=clamp(E.py,-my,my);
+ x.fillStyle='#fff';x.fillRect(0,0,fw,fh);x.save();
+ if(E.f)x.filter=`brightness(${E.br}%) contrast(${E.ct}%)`;
+ x.translate(fw/2+E.px*fw,fh/2+E.py*fh);x.scale(E.flip?-1:1,1);x.rotate(E.rot*Math.PI/2);x.scale(s,s);
+ x.drawImage(E.img,-E.img.naturalWidth/2,-E.img.naturalHeight/2);x.restore();
+}
+const paint=()=>{const c=$('#edc');draw(c,c.width,c.height)};
+function lay(){
+ const c=$('#edc'),r=ratio(),w=Math.min(480,innerWidth-64,innerHeight*.55*r);
+ c.width=Math.round(w);c.height=Math.round(w/r);
+ document.querySelectorAll('#ed [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===E.preset));
+ paint();
+}
+function closeEd(){if(E&&E.u.startsWith('blob:'))URL.revokeObjectURL(E.u);E=null;$('#ed').hidden=true}
+function apply(){
+ const [sw,sh]=dims(),r=ratio(),m=Math.min(1400,Math.max(sw,sh)),o=document.createElement('canvas');
+ o.width=Math.round(r>=1?m:m*r);o.height=Math.round(r>=1?m/r:m);
+ draw(o,o.width,o.height);
+ let d;try{d=o.toDataURL('image/jpeg',.85)}catch(_){return alert('Esta imagem não pode ser exportada daqui, pois vem de outro endereço. Envie o arquivo pelo botão "Trocar imagem".')}
+ const cb=E.cb;closeEd();cb(d);
+}
+function openEd(src,ref,cb){
+ const im=new Image();if(!/^(data|blob):/.test(src))im.crossOrigin='anonymous';
+ im.onerror=()=>alert('Não foi possível abrir esta imagem para edição. Se ela vem de outro site, ou se o formato não é aceito pelo navegador (como HEIC), envie um JPG ou PNG pelo botão "Trocar imagem".');
+ im.onload=()=>{
+  if(!im.naturalWidth)return alert('Não foi possível ler as dimensões desta imagem.');
+  const L=ref==='heroImg'?['4:5']:ref==='aboutImg'?['1:1']:['o','1:1','4:5','3:4','4:3','16:9'];
+  E={img:im,cb,u:src,rot:0,flip:false,zoom:1,px:0,py:0,br:100,ct:100,preset:L[0],f:'filter' in document.createElement('canvas').getContext('2d')};
+  const ed=$('#ed');
+  ed.innerHTML=`<div class="edbox"><canvas id="edc"></canvas><div class="edtools"><b>Editar imagem</b>
+<p class="hint">Arraste a imagem para movê-la. Use a roda do mouse ou o controle abaixo para dar zoom.</p>
+${L.length>1?`<div class="row">${L.map(p=>`<button data-p="${p}">${PL[p]}</button>`).join('')}</div>`:`<p class="hint">Esta área do site usa a proporção ${PL[L[0]]}.</p>`}
+<label>Zoom<input type="range" id="edz" min="1" max="4" step="0.01" value="1"></label>
+${E.f?`<label>Brilho<input type="range" id="edbr" min="50" max="150" value="100"></label><label>Contraste<input type="range" id="edct" min="50" max="150" value="100"></label>`:''}
+<div class="row"><button data-e="rl">Girar à esquerda</button><button data-e="rr">Girar à direita</button><button data-e="fl">Espelhar</button><button data-e="c">Centralizar</button></div>
+<div class="row"><button class="pri" data-e="ok">Aplicar</button><button data-e="x">Cancelar</button></div></div></div>`;
+  ed.hidden=false;
+  const c=$('#edc');
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,E.px,E.py]};
+  c.onpointermove=e=>{if(!drag)return;E.px=drag[2]+(e.clientX-drag[0])/c.clientWidth;E.py=drag[3]+(e.clientY-drag[1])/c.clientHeight;paint()};
+  c.onpointerup=c.onpointercancel=()=>{drag=null};
+  c.onwheel=e=>{e.preventDefault();E.zoom=clamp(E.zoom*(e.deltaY<0?1.06:.94),1,4);$('#edz').value=E.zoom;paint()};
+  $('#edz').oninput=e=>{E.zoom=+e.target.value;paint()};
+  if(E.f){$('#edbr').oninput=e=>{E.br=+e.target.value;paint()};$('#edct').oninput=e=>{E.ct=+e.target.value;paint()}}
+  lay();
+ };
+ im.src=src;
+}
+function pick(ref,cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(f)openEd(URL.createObjectURL(f),ref,cb)};i.click()}
+function panel(){
+ const F=(l,k,t='text')=>`<label>${l}<input type="${t}" data-c="${k}" value="${esc(gp(k))}"></label>`;
+ const I=(l,k)=>{const v=gp(k)||'';return `<label>${l}<input data-c="${k}" data-im="1" value="${v.startsWith('data:')?'':esc(v)}" placeholder="${v.startsWith('data:')?'(imagem enviada)':'img/arquivo.jpg'}"></label>`};
+ $('#panel').innerHTML=`<h3>Painel admin <button data-a="close">Fechar</button></h3>
+<h4>Contato (WhatsApp)</h4>${F('Número com país e DDD (só dígitos)','wa')}${F('Mensagem inicial','waMsg')}${F('Texto do botão flutuante','waLabel')}
+<h4>Cores</h4><div class="cols">${F('Destaque','accent','color')}${F('Fundo','bg','color')}${F('Texto','ink','color')}</div>
+<h4>Imagens principais</h4>${I('Imagem de destaque (URL ou caminho)','heroImg')}${I('Foto do pintor (URL ou caminho)','aboutImg')}
+<h4>Trabalhos</h4>${cfg.works.map((w,i)=>`<div class="wi"><img src="${esc(w.img)}" alt=""><div style="display:block">${I(esc(w.title),`works.${i}.img`)}<div><button data-a="up" data-i="${i}">Subir</button><button data-a="dn" data-i="${i}">Descer</button><button data-a="rm" data-i="${i}">Remover</button></div></div></div>`).join('')}
+<button data-a="add">Adicionar trabalho</button>
+<h4>Salvar e publicar</h4><div class="row"><button data-a="html">Baixar index.html pronto</button><button data-a="json">Exportar JSON</button><button data-a="imp">Importar JSON</button><button data-a="reset">Restaurar versão publicada</button></div>
+<p class="hint">As edições ficam salvas só neste navegador. Para publicar no GitHub, baixe o index.html pronto e substitua o arquivo do repositório. Imagens enviadas viram parte do arquivo; para um site mais leve, coloque as fotos numa pasta do repositório e cole o caminho acima.</p>`}
+function act(a,i){
+ const w=cfg.works;
+ if(a==='burger')$('#nav').classList.toggle('open');
+ else if(a==='panel'){panel();$('#panel').classList.add('open')}
+ else if(a==='close')$('#panel').classList.remove('open');
+ else if(a==='exit')setAdmin(false);
+ else if(a==='add'){w.push({img:art('#d8c3a5','#8e6c4a','#fff'),title:'Novo trabalho',desc:'Tipo de serviço, metragem'});chg()}
+ else if(a==='rm'){if(confirm('Remover este trabalho?'))mv(x=>x.splice(i,1))}
+ else if(a==='up'&&i>0)mv(x=>{[x[i-1],x[i]]=[x[i],x[i-1]]})
+ else if(a==='dn'&&i<w.length-1)mv(x=>{[x[i+1],x[i]]=[x[i],x[i+1]]})
+ else if(a==='fm')size(-.1)
+ else if(a==='fp')size(.1)
+ else if(a==='fr')size(0)
+ else if(a==='html')dl('index.html',SRC.replace(/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+JSON.stringify(cfg).replace(/</g,'\\u003c')+y),'text/html');
+ else if(a==='json')dl('site.json',JSON.stringify(cfg,null,2),'application/json');
+ else if(a==='imp'){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{try{cfg=merge(clone(DEF),JSON.parse(t));chg()}catch(_){alert('JSON inválido.')}});f.click()}
+ else if(a==='reset'){if(confirm('Descartar as edições deste navegador e voltar à versão publicada?')){try{localStorage.removeItem(KEY)}catch(_){}cfg=merge(clone(DEF),embedded);render();panel()}}
+}
+
+let buf='';
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea,[contenteditable]')||e.key.length>1||e.ctrlKey||e.metaKey)return;
+ buf=(buf+e.key.toLowerCase()).slice(-5);
+ if(buf==='admin'){buf='';setAdmin(!admin)}
+});
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(admin&&t.closest('a[data-k]'))e.preventDefault();
+ const a=t.closest('[data-a]');
+ if(a){act(a.dataset.a,+a.dataset.i);return}
+ const ed=t.closest('[data-ed]');
+ if(ed){const k=ed.dataset.ed;openEd(gp(k),k,d=>{sp(k,d);chg()});return}
+ const sw=t.closest('[data-img]');
+ if(sw){pick(sw.dataset.img,d=>{sp(sw.dataset.img,d);chg()});return}
+ if(t.closest('nav a'))$('#nav').classList.remove('open');
+ if(!admin&&t.matches('figure img')){const w=cfg.works[[...document.querySelectorAll('figure img')].indexOf(t)];$('#lb').innerHTML=`<img src="${esc(t.src)}" alt=""><div>${esc(w.title)}. ${esc(w.desc)}</div>`;$('#lb').hidden=false}
+ if(t.closest('#lb'))$('#lb').hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').hidden=true;if(E)closeEd()}});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset?.c!==undefined){if(t.dataset.im&&!t.value)return;sp(t.dataset.c,t.value);save();live()}
+ else if(admin){const el=t.closest?.('[data-k]');if(el){sp(el.dataset.k,el.innerText.trim());save()}}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.dataset?.c===undefined||(t.dataset.im&&!t.value))return;
+ const th=t.closest('.wi')?.querySelector('img');if(th)th.src=t.value;
+ render();
+});
+document.addEventListener('mousedown',e=>{if(e.target.closest('#bar'))e.preventDefault()});
+document.addEventListener('focusin',e=>{if(!admin)return;const el=e.target.closest?.('[data-k]');if(el){cur=el;lab()}});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
+$('#ed').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!E||!b)return;
+ if(b.dataset.p){E.preset=b.dataset.p;E.px=E.py=0;lay();return}
+ const k=b.dataset.e;
+ if(k==='rl'||k==='rr'){E.rot=(E.rot+(k==='rr'?1:3))%4;E.px=E.py=0;lay()}
+ else if(k==='fl'){E.flip=!E.flip;paint()}
+ else if(k==='c'){E.px=E.py=0;E.zoom=1;$('#edz').value=1;paint()}
+ else if(k==='x')closeEd();
+ else if(k==='ok')apply();
+});
+/* arrastar trabalhos para mudar a ordem (computador); no celular use Antes/Depois */
+let dg=null;
+const clr=()=>document.querySelectorAll('figure').forEach(f=>{f.style.opacity='';f.classList.remove('over')});
+document.addEventListener('dragstart',e=>{const g=e.target.closest?.('.grip');if(!g||!admin)return;dg=+g.dataset.i;const f=g.closest('figure');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dg));e.dataTransfer.setDragImage(f,24,24);setTimeout(()=>f.style.opacity='.4')});
+document.addEventListener('dragover',e=>{if(dg===null)return;const f=e.target.closest?.('figure');if(!f)return;e.preventDefault();document.querySelectorAll('figure.over').forEach(x=>x!==f&&x.classList.remove('over'));f.classList.add('over')});
+document.addEventListener('drop',e=>{
+ if(dg===null)return;const f=e.target.closest?.('figure');if(!f)return;
+ e.preventDefault();const from=dg,to=[...document.querySelectorAll('figure')].indexOf(f);dg=null;clr();
+ if(to>=0&&to!==from)mv(x=>{const [it]=x.splice(from,1);x.splice(to,0,it)});
+});
+document.addEventListener('dragend',()=>{dg=null;clr()});
+render();
+})();
+</script>
+</body>
+</html>
